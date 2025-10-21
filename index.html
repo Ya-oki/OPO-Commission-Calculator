@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forex Sales – Q4 Targets & Commission Calculator</title>
+  <style>
+    :root{
+      --bg-primary:#0a0e1a;
+      --bg-secondary:#0f1629;
+      --surface:#161d33;
+      --surface-elevated:#1c2541;
+      --border:#2a3555;
+      --border-focus:#4a7cff;
+      --text-primary:#e8ecff;
+      --text-secondary:#9ca3c4;
+      --text-muted:#6b7494;
+      --accent:#4a7cff;
+      --accent-hover:#5e8dff;
+      --success:#10b981;
+      --warning:#f59e0b;
+      --error:#ef4444;
+      --info:#3b82f6;
+    }
+    
+    * { box-sizing:border-box; }
+    
+    html,body{
+      background:linear-gradient(135deg, var(--bg-primary) 0%, #0d1220 100%);
+      color:var(--text-primary);
+      font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      margin:0;
+      padding:0;
+      line-height:1.6;
+      overflow-x:hidden;
+      width:100%;
+      max-width:100vw;
+    }
+    
+    .wrap{
+      max-width:1480px;
+      width:100%;
+      margin:0 auto;
+      padding:32px 24px 80px;
+      overflow-x:hidden;
+    }
+    
+    header{
+      margin-bottom:32px;
+      padding-bottom:24px;
+      border-bottom:2px solid var(--border);
+    }
+    
+    h1{
+      font-size:32px;
+      font-weight:700;
+      margin:0 0 12px;
+      background:linear-gradient(135deg, #4a7cff 0%, #7c3aed 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      overflow-wrap:break-word;
+      word-break:break-word;
+    }
+    
+    @media (max-width: 1024px){
+      h1{
+        font-size:26px;
+      }
+    }
+    
+    .subtitle{
+      font-size:14px;
+      color:var(--text-secondary);
+      margin:0;
+      line-height:1.8;
+      overflow-wrap:break-word;
+      word-break:break-word;
+    }
+    
+    .subtitle b{
+      color:var(--text-primary);
+      font-weight:600;
+    }
+    
+    @media (max-width: 1024px){
+      .subtitle{
+        font-size:13px;
+      }
+    }
+    
+    h2{
+      font-size:20px;
+      font-weight:600;
+      margin:0 0 20px;
+      color:var(--text-primary);
+      display:flex;
+      align-items:center;
+      gap:10px;
+      overflow-wrap:break-word;
+      word-break:break-word;
+    }
+    
+    h2::before{
+      content:'';
+      width:4px;
+      height:20px;
+      background:linear-gradient(180deg, var(--accent) 0%, var(--info) 100%);
+      border-radius:2px;
+      flex-shrink:0;
+    }
+    
+    .card{
+      background:var(--surface);
+      border-radius:20px;
+      padding:28px;
+      box-shadow:0 4px 6px rgba(0,0,0,.1), 0 2px 4px rgba(0,0,0,.06);
+      border:1px solid var(--border);
+      margin-bottom:24px;
+      transition:all 0.3s ease;
+      width:100%;
+      max-width:100%;
+      box-sizing:border-box;
+    }
+    
+    .card:hover{
+      border-color:rgba(74,124,255,0.3);
+      box-shadow:0 8px 16px rgba(0,0,0,.15), 0 4px 8px rgba(0,0,0,.1);
+    }
+    
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:24px;
+      width:100%;
+      max-width:100%;
+    }
+    
+    @media (min-width: 1200px){
+      .grid{
+        grid-template-columns:1fr;
+      }
+    }
+    
+    @media (max-width: 1024px){
+      .wrap{
+        padding:24px 16px 60px;
+      }
+    }
+    
+    @media (max-width: 768px){
+      .grid{
+        gap:16px;
+      }
+    }
+    
+    label{
+      display:block;
+      font-size:13px;
+      font-weight:500;
+      color:var(--text-secondary);
+      margin-bottom:8px;
+      letter-spacing:0.01em;
+      overflow-wrap:break-word;
+      word-break:break-word;
+      line-height:1.4;
+    }
+    
+    input, select, textarea{
+      width:100%;
+      max-width:100%;
+      padding:12px 16px;
+      border-radius:12px;
+      border:2px solid var(--border);
+      background:var(--bg-secondary);
+      color:var(--text-primary);
+      font-size:14px;
+      transition:all 0.2s ease;
+      font-family:inherit;
+      min-height:44px;
+      box-sizing:border-box;
+    }
+    
+    @media (max-width: 1024px){
+      input, select, textarea{
+        font-size:16px;
+      }
+    }
+    
+    input:focus, select:focus, textarea:focus{
+      outline:none;
+      border-color:var(--border-focus);
+      background:var(--surface-elevated);
+      box-shadow:0 0 0 4px rgba(74,124,255,0.1);
+    }
+    
+    input:hover, select:hover, textarea:hover{
+      border-color:rgba(74,124,255,0.4);
+    }
+    
+    input[type="number"]{
+      text-align:right;
+      font-variant-numeric:tabular-nums;
+      appearance:textfield;
+      -moz-appearance:textfield;
+    }
+    
+    /* Hide number input spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance:none;
+      margin:0;
+    }
+    
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      font-size:14px;
+    }
+    
+    thead{
+      background:var(--surface-elevated);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+    
+    th{
+      padding:14px 12px;
+      border-bottom:2px solid var(--border);
+      text-align:right;
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:0.06em;
+      font-weight:600;
+      color:var(--text-muted);
+      background:var(--surface-elevated);
+      white-space:nowrap;
+    }
+    
+    td{
+      padding:12px;
+      border-bottom:1px solid var(--border);
+      text-align:right;
+      white-space:nowrap;
+    }
+    
+    tbody tr{
+      transition:background 0.2s ease;
+    }
+    
+    tbody tr:hover{
+      background:rgba(74,124,255,0.05);
+    }
+    
+    td.name, th.name{
+      text-align:left;
+      font-weight:500;
+    }
+    
+    td input{
+      padding:8px 12px;
+      font-size:13px;
+      min-height:38px;
+      min-width:80px;
+      max-width:150px;
+    }
+    
+    @media (max-width: 768px){
+      td input{
+        padding:6px 6px;
+        font-size:14px;
+        min-width:60px;
+        max-width:100px;
+      }
+    }
+    
+    @media (max-width: 480px){
+      td input{
+        padding:5px 4px;
+        font-size:13px;
+        min-width:50px;
+        max-width:85px;
+      }
+    }
+    
+    tfoot{
+      background:var(--surface-elevated);
+      font-weight:600;
+    }
+    
+    tfoot td, tfoot th{
+      padding:16px 12px;
+      border-top:2px solid var(--accent);
+      border-bottom:none;
+      white-space:nowrap;
+    }
+    
+    .flex{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    
+    .kpi{
+      background:linear-gradient(135deg, var(--surface-elevated) 0%, var(--surface) 100%);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px 20px;
+      min-width:160px;
+      flex:1 1 calc(25% - 12px);
+      transition:all 0.3s ease;
+      overflow:hidden;
+    }
+    
+    .kpi:hover{
+      transform:translateY(-2px);
+      box-shadow:0 4px 12px rgba(74,124,255,0.15);
+      border-color:rgba(74,124,255,0.5);
+    }
+    
+    .kpi h3{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:0.06em;
+      color:var(--text-muted);
+      margin:0 0 8px;
+      font-weight:600;
+    }
+    
+    .kpi .val{
+      font-weight:700;
+      font-size:22px;
+      color:var(--text-primary);
+      font-variant-numeric:tabular-nums;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    
+    .btn{
+      appearance:none;
+      -webkit-appearance:none;
+      background:linear-gradient(135deg, var(--accent) 0%, var(--info) 100%);
+      color:white;
+      border:none;
+      padding:12px 24px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:14px;
+      transition:all 0.2s ease;
+      box-shadow:0 2px 4px rgba(74,124,255,0.3);
+      min-height:44px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      touch-action:manipulation;
+    }
+    
+    .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 4px 12px rgba(74,124,255,0.4);
+    }
+    
+    .btn:active{
+      transform:translateY(0);
+    }
+    
+    .btn.secondary{
+      background:var(--surface-elevated);
+      box-shadow:0 2px 4px rgba(0,0,0,0.2);
+      border:1px solid var(--border);
+    }
+    
+    .btn.secondary:hover{
+      background:var(--border);
+      box-shadow:0 4px 8px rgba(0,0,0,0.3);
+    }
+    
+    .note{
+      font-size:13px;
+      color:var(--text-secondary);
+      line-height:1.6;
+      overflow-wrap:break-word;
+      word-break:break-word;
+    }
+    
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      margin-bottom:16px;
+      width:100%;
+      max-width:100%;
+    }
+    
+    .split > div{
+      min-width:0;
+      max-width:100%;
+    }
+    
+    @media (max-width: 768px){
+      .split{
+        grid-template-columns:1fr;
+        gap:12px;
+      }
+    }
+    
+    .mono{
+      font-variant-numeric:tabular-nums;
+      white-space:nowrap;
+    }
+    
+    .good{color:var(--success); font-weight:600; white-space:nowrap;}
+    .warn{color:var(--warning); font-weight:600; white-space:nowrap;}
+    .bad{color:var(--error); font-weight:600; white-space:nowrap;}
+    
+    .tests{
+      background:var(--bg-secondary);
+      border:2px dashed var(--border);
+      border-radius:16px;
+      padding:20px;
+      margin-top:20px;
+      overflow:hidden;
+    }
+    
+    .tests pre{
+      white-space:pre-wrap;
+      word-wrap:break-word;
+      font-size:12px;
+      background:var(--surface);
+      padding:16px;
+      border-radius:12px;
+      margin:12px 0 0;
+      overflow-x:auto;
+      border:1px solid var(--border);
+    }
+    
+    @media (max-width: 768px){
+      .tests{
+        padding:16px;
+        margin-top:16px;
+      }
+      
+      .tests pre{
+        padding:12px;
+        font-size:11px;
+      }
+    }
+    
+    .instructions{
+      background:linear-gradient(135deg, rgba(74,124,255,0.1) 0%, rgba(59,130,246,0.05) 100%);
+      border:1px solid rgba(74,124,255,0.3);
+      border-radius:16px;
+      padding:20px 24px;
+      overflow:hidden;
+    }
+    
+    @media (max-width: 1024px){
+      .instructions{
+        padding:18px 20px;
+      }
+    }
+    
+    @media (max-width: 768px){
+      .instructions{
+        padding:16px;
+      }
+    }
+    
+    .instructions ol, .instructions ul{
+      margin:12px 0;
+      padding-left:24px;
+    }
+    
+    .instructions li{
+      margin:8px 0;
+      color:var(--text-secondary);
+    }
+    
+    .instructions b{
+      color:var(--text-primary);
+      font-weight:600;
+    }
+    
+    .instructions code{
+      background:var(--surface);
+      padding:2px 6px;
+      border-radius:4px;
+      font-size:12px;
+      color:var(--accent);
+      border:1px solid var(--border);
+    }
+    
+    hr{
+      border:none;
+      border-top:1px solid var(--border);
+      margin:20px 0;
+    }
+    
+    .rule-section{
+      background:var(--bg-secondary);
+      border-radius:12px;
+      padding:16px;
+      margin:12px 0;
+      border:1px solid var(--border);
+      overflow:hidden;
+    }
+    
+    .rule-section h3{
+      margin:0 0 12px;
+      font-size:16px;
+      color:var(--accent);
+      overflow-wrap:break-word;
+    }
+    
+    @media (max-width: 1024px){
+      .rule-section{
+        padding:14px;
+      }
+      
+      .rule-section h3{
+        font-size:15px;
+      }
+    }
+    
+    @media (max-width: 768px){
+      .rule-section{
+        padding:12px;
+      }
+      
+      .rule-section h3{
+        font-size:14px;
+      }
+    }
+    
+    .rule-section ul{
+      margin:0;
+      padding-left:24px;
+    }
+    
+    .rule-section li{
+      margin:6px 0;
+      font-size:13px;
+      color:var(--text-secondary);
+    }
+    
+    textarea{
+      resize:vertical;
+      min-height:100px;
+    }
+    
+    .table-scroll{
+      overflow-x:auto;
+      overflow-y:visible;
+      margin:-8px -28px;
+      padding:8px 28px;
+      -webkit-overflow-scrolling:touch;
+      position:relative;
+    }
+    
+    @keyframes slideHint{
+      0%, 100%{ transform:translateY(-50%) translateX(0); }
+      50%{ transform:translateY(-50%) translateX(5px); }
+    }
+    
+    @media (max-width: 768px){
+      .table-scroll::after{
+        font-size:20px;
+        right:5px;
+      }
+    }
+    
+    .table-scroll:hover::after{
+      opacity:0;
+      transition:opacity 0.3s ease;
+    }
+    
+    .table-scroll::-webkit-scrollbar{
+      height:10px;
+    }
+    
+    .table-scroll::-webkit-scrollbar-track{
+      background:var(--bg-secondary);
+      border-radius:5px;
+      margin:0 20px;
+    }
+    
+    .table-scroll::-webkit-scrollbar-thumb{
+      background:var(--accent);
+      border-radius:5px;
+    }
+    
+    .table-scroll::-webkit-scrollbar-thumb:hover{
+      background:var(--accent-hover);
+    }
+    
+    @media (max-width: 768px){
+      .table-scroll::-webkit-scrollbar{
+        height:12px;
+      }
+    }
+    
+    @media (max-width: 1024px){
+      .table-scroll{
+        margin:-8px -16px;
+        padding:8px 16px;
+      }
+      
+      table{
+        min-width:850px;
+      }
+    }
+    
+    @media (max-width: 768px){
+      .table-scroll{
+        margin:-8px -16px;
+        padding:8px 16px;
+      }
+      
+      table{
+        min-width:750px;
+      }
+    }
+    
+    @media (max-width: 480px){
+      table{
+        min-width:650px;
+      }
+    }
+
+    /* Utility scroll containers for sections with many controls */
+    .section-scroll-x{ 
+      overflow-x:auto;
+      overflow-y:visible;
+      -webkit-overflow-scrolling:touch;
+    }
+    
+    .section-scroll-x::-webkit-scrollbar{
+      height:8px;
+    }
+    
+    .section-scroll-x::-webkit-scrollbar-track{
+      background:var(--bg-secondary);
+      border-radius:4px;
+    }
+    
+    .section-scroll-x::-webkit-scrollbar-thumb{
+      background:var(--border);
+      border-radius:4px;
+    }
+    
+    .section-scroll-x::-webkit-scrollbar-thumb:hover{
+      background:var(--accent);
+    }
+
+    /* Avoid long strings forcing horizontal overflow */
+    .card, .instructions, .rule-section, .tests, label, .note{ overflow-wrap:anywhere; word-break:break-word; }
+    
+    /* Ensure no vertical scrolling on mobile - only horizontal scrolls for tables */
+    @media (max-width: 768px){
+      .card, .instructions, .rule-section, .tests{
+        overflow-y: visible !important;
+        max-height: none !important;
+      }
+    }
+    
+    @media (max-width: 768px){
+      .wrap{
+        padding:16px 12px 60px;
+      }
+      
+      h1{
+        font-size:20px;
+        line-height:1.3;
+      }
+      
+      .subtitle{
+        font-size:12px;
+        line-height:1.6;
+      }
+      
+      h2{
+        font-size:16px;
+      }
+      
+      h2::before{
+        width:3px;
+        height:16px;
+      }
+      
+      .card{
+        padding:16px;
+        border-radius:16px;
+      }
+      
+      table{
+        font-size:11px;
+      }
+      
+      th{
+        padding:10px 4px;
+        font-size:9px;
+        letter-spacing:0.03em;
+      }
+      
+      td{
+        padding:10px 4px;
+      }
+      
+      td.name, th.name{
+        padding-left:6px;
+        padding-right:6px;
+      }
+      
+      tfoot td, tfoot th{
+        padding:12px 4px;
+      }
+      
+      input, select, textarea{
+        padding:10px 12px;
+        border-radius:10px;
+      }
+      
+      .btn{
+        padding:12px 20px;
+        font-size:14px;
+        width:100%;
+        border-radius:10px;
+        font-weight:600;
+      }
+      
+      .flex{
+        flex-direction:column;
+        align-items:stretch;
+        gap:12px;
+      }
+      
+      .flex .btn{
+        margin:0;
+      }
+      
+      .flex .note{
+        text-align:center;
+        margin-top:4px;
+      }
+      
+      .instructions ol, .instructions ul{
+        padding-left:20px;
+      }
+      
+      .instructions li{
+        font-size:12px;
+      }
+      
+      .rule-section li{
+        font-size:12px;
+      }
+      
+      label{
+        font-size:12px;
+        margin-bottom:6px;
+      }
+      
+      .table-scroll{
+        margin:0 -16px;
+        padding:0 16px;
+        padding-bottom:12px;
+      }
+      
+      .section-scroll-x{
+        margin:0 -16px;
+        padding:0 16px;
+      }
+    }
+
+    
+    @media (max-width: 480px){
+      .wrap{
+        padding:12px 8px 50px;
+      }
+      
+      h1{
+        font-size:18px;
+      }
+      
+      .subtitle{
+        font-size:11px;
+        line-height:1.5;
+      }
+      
+      header{
+        margin-bottom:20px;
+        padding-bottom:16px;
+      }
+      
+      .card{
+        padding:12px;
+        margin-bottom:16px;
+        border-radius:12px;
+      }
+      
+      h2{
+        font-size:14px;
+        margin-bottom:16px;
+      }
+      
+      table{
+        font-size:10px;
+      }
+      
+      th{
+        padding:8px 3px;
+        font-size:8px;
+        letter-spacing:0.02em;
+      }
+      
+      td{
+        padding:8px 3px;
+      }
+      
+      td.name, th.name{
+        padding-left:4px;
+        padding-right:4px;
+      }
+      
+      tfoot td, tfoot th{
+        padding:10px 3px;
+      }
+      
+      input, select, textarea{
+        padding:10px 12px;
+        border-radius:8px;
+        font-size:16px;
+      }
+      
+      .btn{
+        padding:12px 18px;
+        font-size:14px;
+        border-radius:8px;
+      }
+      
+      .btn.secondary{
+        padding:10px 16px;
+        font-size:13px;
+      }
+      
+      .kpi{
+        padding:12px 14px;
+        border-radius:12px;
+      }
+      
+      .kpi h3{
+        font-size:10px;
+      }
+      
+      .kpi .val{
+        font-size:18px;
+      }
+      
+      .split{
+        gap:12px;
+      }
+      
+      .table-scroll{
+        margin:0 -12px;
+        padding:0 12px;
+        padding-bottom:12px;
+      }
+      
+      .section-scroll-x{
+        margin:0 -12px;
+        padding:0 12px;
+      }
+      
+      .tests > div{
+        flex-direction:column;
+        align-items:stretch !important;
+      }
+      
+      .tests .btn{
+        width:100%;
+      }
+    }
+    
+    .star{
+      color:#fbbf24;
+      font-size:16px;
+    }
+    
+    #kpis{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+    
+    @media (max-width: 900px){
+      .kpi{
+        flex:1 1 calc(50% - 12px);
+        min-width:150px;
+      }
+    }
+    
+    @media (max-width: 640px){
+      #kpis{
+        flex-direction:column;
+      }
+      
+      .kpi{
+        min-width:100%;
+        flex:1 1 100%;
+      }
+    }
+    
+    .footer-note{
+      text-align:center;
+      color:var(--text-muted);
+      font-size:12px;
+      margin-top:40px;
+      padding-top:20px;
+      border-top:1px solid var(--border);
+      overflow-wrap:break-word;
+      word-break:break-word;
+    }
+    
+    @media (max-width: 768px){
+      .footer-note{
+        font-size:11px;
+        margin-top:24px;
+        padding-top:16px;
+      }
+    }
+    
+    @media (max-width: 480px){
+      .footer-note{
+        font-size:10px;
+        margin-top:20px;
+        padding-top:12px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Forex Sales – Q4 Targets & Commission Calculator</h1>
+    <p class="subtitle">
+      <b>Team:</b> 7 agents (Sonya removed) | <b>Team Leader:</b> Sophia (bonus capped at +1 pt) | 
+      <b>Calls Benchmark:</b> 60 answered/day | <b>Currency:</b> USD | <b>Rounding:</b> Scores rounded up
+    </p>
+  </header>
+
+  <div class="card instructions">
+    <h2>How to Use This Calculator</h2>
+    <ol>
+      <li><b>Set Q4 targets & benchmarks</b> in section 1. New target per agent = <b>$300,000 Net Deposit</b> (+50% vs old $200k).</li>
+      <li><b>Paste monthly results</b> for each agent in section 2. Hover over column headers for guidance.</li>
+      <li>Click <b>Recalculate</b> to see scores (0–100, rounded up) and commissions under both rule sets.</li>
+      <li><b>"Apply % on"</b> chooses commission base:
+        <ul>
+          <li><b>Net Deposit</b> (classic approach)</li>
+          <li><b>Net Redeposit</b> (retention-focused)</li>
+          <li><b>Weighted Composite</b> = combines FTD Amount + FTD Count + Net Redeposit + Redeposit Clients + Calls</li>
+        </ul>
+      </li>
+      <li>Use <b>Export Scores (CSV)</b> to share results with Finance.</li>
+    </ol>
+  </div>
+
+    <div class="card">
+      <h2>Targets & Benchmarks</h2>
+      <div class="section-scroll-x">
+        <div class="split">
+          <div>
+            <label title="Q4 monthly Net Deposit target per agent. Default is 300k = old 200k × 1.5.">Monthly Net Deposit Target per Agent (Q4)</label>
+            <input id="targetNetDeposit" type="number" value="300000" step="1000" placeholder="300000" />
+          </div>
+          <div>
+            <label title="Days used to convert total monthly calls into a daily average.">Working Days in Month</label>
+            <input id="workingDays" type="number" value="22" step="1" placeholder="22" />
+          </div>
+        </div>
+        <div class="split">
+          <div>
+            <label title="Net Deposit needed to earn the full 50 points.">Benchmark – Net Deposit (50 pts)</label>
+            <input id="bmNetDeposit" type="number" value="200000" step="5000" placeholder="200000" />
+          </div>
+          <div>
+            <label title="FTD count needed to earn the full 20 points.">Benchmark – FTD Count (20 pts)</label>
+            <input id="bmFTD" type="number" value="100" step="1" placeholder="100" />
+          </div>
+        </div>
+        <div class="split">
+          <div>
+            <label title="FTD amount used for the Composite commission base.">Benchmark – FTD Amount (Composite)</label>
+            <input id="bmFTDAmt" type="number" value="200000" step="5000" placeholder="200000" />
+          </div>
+          <div>
+            <label title="Net Redeposit amount needed to earn 10/20 Retention points.">Benchmark – Net Redeposit (10 pts)</label>
+            <input id="bmNetRedepositAmt" type="number" value="200000" step="5000" placeholder="200000" />
+          </div>
+        </div>
+        <div class="split">
+          <div>
+            <label title="Redeposit clients needed to earn the other 10/20 Retention points.">Benchmark – Redeposit Clients (10 pts)</label>
+            <input id="bmRedepositClients" type="number" value="300" step="5" placeholder="300" />
+          </div>
+          <div>
+            <label title="Daily answered calls needed to earn the full 10 points.">Benchmark – Calls per Day (10 pts)</label>
+            <input id="bmCallsPerDay" type="number" value="60" step="1" placeholder="60" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card overflow-x">
+      <h2>Agent Monthly Performance</h2>
+      <p class="note">Enter numbers for the current month. Hover over column headers for guidance. Leave <b>Avg Calls/Day</b> empty to auto-compute. <span style="display:inline-block; margin-top:4px;">📱 <i>Scroll horizontally on mobile to see all columns</i></span></p>
+
+      <div class="table-scroll">
+        <table id="agentTable">
+          <thead>
+            <tr>
+              <th class="name">Agent</th>
+              <th title="Total Net Deposit this month (USD)">Net Deposit ($)</th>
+              <th title="# of First Time Deposits this month">FTD #</th>
+              <th title="Net Redeposit amount this month (USD)">Net Redeposit ($)</th>
+              <th title="Total FTD amount this month (USD) – used in Composite base">FTD Amount ($)</th>
+              <th title="# of clients who made a redeposit this month">Redeposit Clients</th>
+              <th title="Total answered calls in the month">Total Calls</th>
+              <th title="If provided, overrides computed average">Avg Calls/Day</th>
+              <th title="Manager discretionary adjustment in points (Sophia max +1)">Mgr Bonus</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      
+      <div style="margin-top:20px;" class="flex">
+        <button class="btn" onclick="recalc()">Recalculate</button>
+        <button class="btn secondary" onclick="downloadCSV()">Export Scores (CSV)</button>
+        <span class="note" style="width:100%; text-align:center;">Tip: All fields accept numbers only</span>
+      </div>
+    </div>
+
+
+  <div class="card">
+    <div class="section-scroll-x">
+      <h2>Live KPIs</h2>
+      <div id="kpis"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-scroll-x">
+      <h2>Commission Rules</h2>
+        
+        <div class="rule-section">
+          <h3>Your Rule (Current)</h3>
+          <ul>
+            <li>Score = <b>NetDeposit(50)</b> + <b>FTD(20)</b> + <b>Retention(20)</b> + <b>Calls(10)</b> + <b>MgrBonus</b></li>
+            <li>Retention = 10pts (Net Redeposit) + 10pts (Redeposit Clients)</li>
+            <li>Calls = 10pts at 60/day benchmark</li>
+            <li><b>Bands:</b> 75–90 → 1%, 91–100 → 2%, >100 → 3%</li>
+          </ul>
+          
+          <div class="split" style="margin-top:12px">
+            <div>
+              <label>Commission Bands (threshold:rate)</label>
+              <input id="bandsYour" value="75:0.01,91:0.02,101:0.03" />
+            </div>
+            <div>
+              <label>Apply % on</label>
+              <select id="applyBase">
+                <option value="netDeposit">Net Deposit</option>
+                <option value="netRedeposit">Net Redeposit</option>
+                <option value="composite" selected>Weighted Composite</option>
+              </select>
+            </div>
+          </div>
+          <div class="split">
+            <div>
+              <label title="Scales the Composite into dollars for commission.">Composite Anchor ($)</label>
+              <input id="compositeAnchor" type="number" value="300000" />
+            </div>
+            <div>
+              <label title="Weights must sum to 100. Order: FTDAmt, FTD#, RetAmt, Ret#, Calls.">Composite Weights</label>
+              <input id="compositeWeights" value="20,20,20,20,20" />
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-section">
+          <h3>Optimized Rule (Suggested)</h3>
+          <ul>
+            <li><b>Bands:</b> <60 → 0.5%, 60–74 → 1.0%, 75–89 → 1.5%, 90–100 → 2.0%, 100–120 → 2.5%, >120 → 3.0%</li>
+            <li>Leader bonus hard-capped at <b>+1.0 pt</b></li>
+          </ul>
+          
+          <div class="split" style="margin-top:12px">
+            <div>
+              <label>Commission Bands (Optimized)</label>
+              <input id="bandsOpt" value="0:0.005,60:0.01,75:0.015,90:0.02,100:0.025,121:0.03" />
+            </div>
+            <div>
+              <label>Leader Bonus Cap (pts)</label>
+              <input id="leaderBonusCap" type="number" step="0.1" value="1" />
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-scroll-x">
+      <h2>Consistency Checks</h2>
+        <div class="split">
+          <div>
+            <label title="Calendar days elapsed so far this month.">Days Elapsed This Month</label>
+            <input id="daysElapsed" type="number" value="16" step="1" />
+          </div>
+          <div>
+            <label title="Total calendar days in the current month.">Days in Month</label>
+            <input id="daysInMonth" type="number" value="31" step="1" />
+          </div>
+        </div>
+        <p class="note">Projected Net Deposit = (Achieved ÷ Days Elapsed × Days in Month). Flags agents below target pace or 60 calls/day.</p>
+
+        <div class="tests">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+            <strong style="flex:1;">Self-Tests</strong>
+            <button class="btn secondary" onclick="runTests()" style="min-height:40px; padding:10px 20px; flex-shrink:0;">Run Tests</button>
+          </div>
+          <pre id="testOutput">(No tests run yet)</pre>
+        </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Results & Commissions</h2>
+    <div class="table-scroll">
+      <table id="out">
+        <thead>
+          <tr>
+            <th class="name">Agent</th>
+            <th class="mono">Target ($)</th>
+            <th class="mono">Achieved ($)</th>
+            <th class="mono">% Target</th>
+            <th class="mono">NetDep Pts</th>
+            <th class="mono">FTD Pts</th>
+            <th class="mono">Ret Pts</th>
+            <th class="mono">Calls Pts</th>
+            <th class="mono">Mgr</th>
+            <th class="mono">Score</th>
+            <th class="mono">% (Your)</th>
+            <th class="mono">$ (Your)</th>
+            <th class="mono">% (Opt)</th>
+            <th class="mono">$ (Opt)</th>
+            <th class="mono">Projected ($)</th>
+            <th class="mono">Pace</th>
+            <th class="mono">Calls</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr>
+            <th class="name">Team Total</th>
+            <th class="mono" id="ttTarget"></th>
+            <th class="mono" id="ttAch"></th>
+            <th></th>
+            <th colspan="3"></th>
+            <th></th>
+            <th></th>
+            <th class="mono" id="ttAvgScore"></th>
+            <th class="mono" id="ttCommPctYour"></th>
+            <th class="mono" id="ttCommYour"></th>
+            <th class="mono" id="ttCommPctOpt"></th>
+            <th class="mono" id="ttCommOpt"></th>
+            <th class="mono" id="ttProj"></th>
+            <th></th>
+            <th></th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Audit Notes</h2>
+    <textarea id="auditNotes" rows="5" placeholder="Add manager notes (e.g., why a bonus point was used, holidays impacting calls, large withdrawals, etc.)"></textarea>
+  </div>
+
+  <div class="footer-note">
+    Save this page as an HTML file and open locally. No external dependencies required.
+  </div>
+</div>
+
+<script>
+'use strict';
+  const AGENTS = [
+    {name:'Lena'},
+    {name:'Lida'},
+    {name:'Lara'},
+    {name:'Mahta'},
+    {name:'Sophia', leader:true},
+    {name:'Pegah'},
+    {name:'Radin'}
+  ];
+
+  function el(tag, props={}, ...kids){
+    const e = document.createElement(tag); Object.assign(e, props);
+    kids.forEach(k=>{ if(k==null) return; if(typeof k==="string") e.appendChild(document.createTextNode(k)); else e.appendChild(k); });
+    return e;
+  }
+
+  function buildAgentRow(a){
+    const tr = el('tr');
+    const defaults = { netDeposit:0, ftd:0, ftdAmt:0, netRedeposit:0, redepClients:0, callsMonth:0, callsAvg:0, mgrBonus:0 };
+    tr.dataset.agent = a.name;
+    const makeInput = (key, step, val=defaults[key]) => el('input', {type:'number', step:String(step||1), value:val, oninput:recalc, placeholder:'0', title:inputHints[key]});
+
+    tr.appendChild(el('td', {className:'name'}, a.name + (a.leader?' ⭐':'')));
+    tr.appendChild(el('td', {}, makeInput('netDeposit', 100, a.netDeposit)));
+    tr.appendChild(el('td', {}, makeInput('ftd', 1, a.ftd)));
+    tr.appendChild(el('td', {}, makeInput('netRedeposit', 100, a.netRedeposit)));
+    tr.appendChild(el('td', {}, makeInput('ftdAmt', 100, a.ftdAmt)));
+    tr.appendChild(el('td', {}, makeInput('redepClients', 1, a.redepClients)));
+    tr.appendChild(el('td', {}, makeInput('callsMonth', 1, a.callsMonth)));
+    tr.appendChild(el('td', {}, makeInput('callsAvg', 0.1, a.callsAvg)));
+    tr.appendChild(el('td', {}, makeInput('mgrBonus', 0.1, a.mgrBonus)));
+    return tr;
+  }
+
+  const inputHints = {
+    netDeposit:'Total Net Deposit this month (USD).',
+    ftd:'# of First Time Deposits this month.',
+    netRedeposit:'Total Net Redeposit amount this month (USD).',
+    ftdAmt:'Total FTD amount this month (USD). Used in Composite base.',
+    redepClients:'# of clients who made a redeposit this month.',
+    callsMonth:'Total answered calls in the month.',
+    callsAvg:'Average answered calls per day. Leave blank to auto-compute from Total Calls / Working days.',
+    mgrBonus:'Manager discretionary score adjustment in points. Sophia capped at +1.'
+  };
+
+  function parseBands(str){
+    const parts = String(str||'').split(',').map(s => s.trim()).filter(Boolean);
+    const tuples = parts.map(p=>{ const [th, rate] = p.split(':').map(x=>x.trim()); return {th: Number(th), rate: Number(rate)}; })
+                        .filter(x=>!Number.isNaN(x.th) && !Number.isNaN(x.rate))
+                        .sort((a,b)=>a.th-b.th);
+    return tuples;
+  }
+
+  function getBandPercent(bands, score){ let pct = 0; for(const b of bands){ if(score >= b.th) pct = b.rate; } return pct; }
+  function currency(n){ return n.toLocaleString(undefined, {maximumFractionDigits:0}); }
+  function pct(n){ return (n*100).toFixed(2)+'%'; }
+
+  function currentInputs(){
+    const t = document.querySelector('#agentTable tbody');
+    const rows = Array.from(t.querySelectorAll('tr'));
+    return rows.map(r=>{
+      const [nameCell, nd, ftd, nra, ftda, rc, cm, ca, mb] = r.children;
+      return {
+        name: nameCell.textContent.trim(),
+        netDeposit: Number(nd.querySelector('input').value||0),
+        ftd: Number(ftd.querySelector('input').value||0),
+        netRedeposit: Number(nra.querySelector('input').value||0),
+        ftdAmt: Number(ftda.querySelector('input').value||0),
+        redepClients: Number(rc.querySelector('input').value||0),
+        callsMonth: Number(cm.querySelector('input').value||0),
+        callsAvg: Number(ca.querySelector('input').value||0),
+        mgrBonus: Number(mb.querySelector('input').value||0)
+      };
+    });
+  }
+
+  function recalc(){
+    const bmNetDeposit = Number(document.getElementById('bmNetDeposit').value||200000);
+    const bmFTD = Number(document.getElementById('bmFTD').value||100);
+    const bmFTDAmt = Number(document.getElementById('bmFTDAmt').value||200000);
+    const bmNetRedepAmt = Number(document.getElementById('bmNetRedepositAmt').value||200000);
+    const bmRedepClients = Number(document.getElementById('bmRedepositClients').value||300);
+    const bmCallsPerDay = Number(document.getElementById('bmCallsPerDay').value||60);
+    const workingDays = Math.max(1, Number(document.getElementById('workingDays').value||22));
+    const targetND = Number(document.getElementById('targetNetDeposit').value||300000);
+    const daysElapsed = Math.max(1, Number(document.getElementById('daysElapsed').value||16));
+    const daysInMonth = Math.max(daysElapsed, Number(document.getElementById('daysInMonth').value||31));
+
+    const bandsYour = parseBands(document.getElementById('bandsYour').value);
+    const bandsOpt  = parseBands(document.getElementById('bandsOpt').value);
+    const base = document.getElementById('applyBase').value;
+    const bonusCap = Number(document.getElementById('leaderBonusCap').value||1);
+
+    const compositeAnchor = Number(document.getElementById('compositeAnchor').value||300000);
+    const weightParts = String(document.getElementById('compositeWeights').value||'20,20,20,20,20').split(',').map(x=>Number(x.trim()));
+    const [wFTDAmt,wFTDNum,wRetAmt,wRetNum,wCalls] = (weightParts.length===5?weightParts:[20,20,20,20,20]);
+    const wSum = (wFTDAmt+wFTDNum+wRetAmt+wRetNum+wCalls)||100;
+
+    const kpis = [];
+    kpis.push({k:'Monthly Target/Agent', v: '$'+currency(targetND)});
+    kpis.push({k:'Team Target (7)', v: '$'+currency(targetND*7)});
+    kpis.push({k:'NetDep 50pts @', v: '$'+currency(bmNetDeposit)});
+    kpis.push({k:'FTD 20pts @', v: String(bmFTD)});
+    kpis.push({k:'Retention 20pts @', v: '$'+currency(bmNetRedepAmt)+' & '+String(bmRedepClients)});
+    kpis.push({k:'Calls 10pts @', v: String(bmCallsPerDay)+'/day'});
+    kpis.push({k:'Composite Anchor', v: '$'+currency(compositeAnchor)});
+    kpis.push({k:'Weights Sum', v: String(wSum)});
+
+    const kpiWrap = document.getElementById('kpis');
+    kpiWrap.innerHTML = '';
+    for(const x of kpis){
+      const box = el('div', {className:'kpi'});
+      box.appendChild(el('h3', {}, x.k));
+      box.appendChild(el('div', {className:'val mono'}, x.v));
+      kpiWrap.appendChild(box);
+    }
+    if(wSum !== 100){
+      kpiWrap.appendChild(el('div', {className:'note bad', style:'width:100%; margin-top:8px;'}, '⚠️ Warning: Composite weights should sum to 100. Currently '+wSum+'.'));
+    }
+
+    const agents = currentInputs();
+    const outTbody = document.querySelector('#out tbody');
+    outTbody.innerHTML = '';
+
+    let teamTarget = targetND * agents.length;
+    let teamAch = 0, scoreSum = 0, teamCommYour = 0, teamCommOpt = 0, teamProj = 0;
+
+    agents.forEach(a=>{
+      const avgCalls = a.callsAvg > 0 ? a.callsAvg : (a.callsMonth>0 ? a.callsMonth/workingDays : 0);
+      const ndPts = Math.min(a.netDeposit / Math.max(bmNetDeposit,1), 1) * 50;
+      const ftdPts = Math.min(a.ftd / Math.max(bmFTD,1), 1) * 20;
+      const retAmtPts = Math.min(a.netRedeposit / Math.max(bmNetRedepAmt,1), 1) * 10;
+      const retCntPts = Math.min(a.redepClients / Math.max(bmRedepClients,1), 1) * 10;
+      const retentionPts = retAmtPts + retCntPts;
+      const callsPts = Math.min(avgCalls / Math.max(bmCallsPerDay,1), 1) * 10;
+
+      let mgrBonus = a.mgrBonus || 0;
+      if(a.name.toLowerCase().includes('sophia')){ mgrBonus = Math.min(mgrBonus, bonusCap); }
+
+      const rawScore = ndPts + ftdPts + retentionPts + callsPts + mgrBonus;
+      const scoreCeil = Math.ceil(rawScore);
+
+      let commissionBase = 0;
+      if(base === 'netDeposit') commissionBase = a.netDeposit;
+      else if(base === 'netRedeposit') commissionBase = a.netRedeposit;
+      else {
+        const ftdAmtNorm = Math.min((a.ftdAmt||0) / Math.max(bmFTDAmt,1), 1);
+        const ftdNumNorm = Math.min(a.ftd / Math.max(bmFTD,1), 1);
+        const retAmtNorm = Math.min(a.netRedeposit / Math.max(bmNetRedepAmt,1), 1);
+        const retNumNorm = Math.min(a.redepClients / Math.max(bmRedepClients,1), 1);
+        const callsNorm = Math.min(avgCalls / Math.max(bmCallsPerDay,1), 1);
+        const weighted = (ftdAmtNorm*wFTDAmt + ftdNumNorm*wFTDNum + retAmtNorm*wRetAmt + retNumNorm*wRetNum + callsNorm*wCalls) / Math.max(wSum,1);
+        commissionBase = weighted * compositeAnchor;
+      }
+
+      const yourPct = getBandPercent(bandsYour, scoreCeil);
+      const optPct = getBandPercent(bandsOpt, scoreCeil);
+      const yourComm = commissionBase * yourPct;
+      const optComm = commissionBase * optPct;
+
+      const projectedND = (a.netDeposit>0 && daysElapsed>0) ? (a.netDeposit/daysElapsed)*daysInMonth : 0;
+      const paceOk = projectedND >= targetND;
+      const callsOk = avgCalls >= bmCallsPerDay;
+
+      teamAch += a.netDeposit; scoreSum += scoreCeil; teamCommYour += yourComm; teamCommOpt += optComm; teamProj += projectedND;
+
+      const tr = el('tr');
+      tr.appendChild(el('td', {className:'name'}, a.name));
+      tr.appendChild(el('td', {className:'mono'}, '$'+currency(targetND)));
+      tr.appendChild(el('td', {className:'mono'}, '$'+currency(a.netDeposit)));
+      const pctT = targetND>0 ? (a.netDeposit/targetND*100) : 0; 
+      const pctClass = pctT >= 100 ? 'good' : pctT >= 75 ? 'warn' : 'bad';
+      tr.appendChild(el('td', {className:'mono '+pctClass}, pctT.toFixed(1)+'%'));
+      tr.appendChild(el('td', {className:'mono'}, ndPts.toFixed(2)));
+      tr.appendChild(el('td', {className:'mono'}, ftdPts.toFixed(2)));
+      tr.appendChild(el('td', {className:'mono'}, retentionPts.toFixed(2)));
+      tr.appendChild(el('td', {className:'mono'}, callsPts.toFixed(2)));
+      tr.appendChild(el('td', {className:'mono'}, mgrBonus.toFixed(2)));
+      tr.appendChild(el('td', {className:'mono'}, String(scoreCeil)));
+      tr.appendChild(el('td', {className:'mono'}, pct(yourPct)));
+      tr.appendChild(el('td', {className:'mono'}, '$'+currency(yourComm)));
+      tr.appendChild(el('td', {className:'mono'}, pct(optPct)));
+      tr.appendChild(el('td', {className:'mono'}, '$'+currency(optComm)));
+      tr.appendChild(el('td', {className:'mono'}, '$'+currency(projectedND)));
+      tr.appendChild(el('td', {className:'mono '+(paceOk?'good':'bad')}, paceOk ? 'On pace' : 'Behind'));
+      tr.appendChild(el('td', {className:'mono '+(callsOk?'good':'warn')}, callsOk ? 'OK' : 'Below'));
+      outTbody.appendChild(tr);
+    });
+
+    document.getElementById('ttTarget').textContent = '$'+currency(teamTarget);
+    document.getElementById('ttAch').textContent = '$'+currency(teamAch);
+    document.getElementById('ttAvgScore').textContent = (scoreSum/agents.length).toFixed(1);
+    document.getElementById('ttCommPctYour').textContent = '—';
+    document.getElementById('ttCommYour').textContent = '$'+currency(teamCommYour);
+    document.getElementById('ttCommPctOpt').textContent = '—';
+    document.getElementById('ttCommOpt').textContent = '$'+currency(teamCommOpt);
+    document.getElementById('ttProj').textContent = '$'+currency(teamProj);
+  }
+
+  function downloadCSV(){
+    const rows = [[
+      'Agent','Target NetDep','$ Achieved NetDep','% Target','NetDep Pts','FTD Pts','Retention Pts','Calls Pts','Mgr Bonus','Score (ceil)','Comm % (Yours)','Comm $ (Yours)','Comm % (Opt)','Comm $ (Opt)','Projected ND','Pace','Calls'
+    ]];
+    const body = document.querySelectorAll('#out tbody tr');
+    body.forEach(tr=>{ const cells = Array.from(tr.children).map(td=> td.textContent.replace(/[$,%]/g,'') ); rows.push(cells); });
+    const csv = rows.map(r=>r.join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'commission_results.csv'; a.click();
+  }
+
+  function seedTable(){
+    const tbody = document.querySelector('#agentTable tbody');
+    tbody.innerHTML = '';
+    AGENTS.forEach(a=> tbody.appendChild(buildAgentRow(a)) );
+  }
+
+  function runTests(){
+    const out = [];
+    const bands = parseBands('75:0.01, 91:0.02, 101:0.03');
+    out.push('✓ Test 1: parseBands length = '+ (bands.length===3?'PASS':'FAIL'));
+    out.push('✓ Test 2: thresholds sorted = '+ (bands[0].th===75 && bands[2].th===101?'PASS':'FAIL'));
+    out.push('✓ Test 3: band@90 = 0.01 = '+ (getBandPercent(bands, 90)===0.01?'PASS':'FAIL'));
+    out.push('✓ Test 4: band@91 = 0.02 = '+ (getBandPercent(bands, 91)===0.02?'PASS':'FAIL'));
+    out.push('✓ Test 5: band@105 = 0.03 = '+ (getBandPercent(bands, 105)===0.03?'PASS':'FAIL'));
+    const ceilOk = Math.ceil(89.01)===90 && Math.ceil(90.0)===90 && Math.ceil(90.001)===91;
+    out.push('✓ Test 6: ceil rounding = '+ (ceilOk?'PASS':'FAIL'));
+    const wd=22; const total=132; const avg = (total/wd);
+    out.push('✓ Test 7: calls avg 132/22 = 6 = '+ (avg===6?'PASS':'FAIL'));
+    const csv = ['a,b','c,d'].join('\n');
+    out.push('✓ Test 8: csv newline = '+ (csv.indexOf('\n')>0?'PASS':'FAIL'));
+    document.getElementById('testOutput').textContent = out.join('\n');
+  }
+
+  seedTable();
+  recalc();
+</script>
+</body>
+</html>
